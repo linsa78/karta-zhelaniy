@@ -1,1 +1,397 @@
-TEMPORARY
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как сделать карту желаний — просто и с картинками</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a22;
+      --text: #f0f0f5;
+      --muted: #a0a0b0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 100%);
+      padding: 70px 20px 90px;
+      text-align: center;
+      border-bottom: 1px solid #2a2a3a;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .intro {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin: -50px auto 50px;
+      border: 1px solid #2a2a3a;
+      position: relative;
+      z-index: 5;
+    }
+    .intro h2 { font-size: 1.4rem; margin-bottom: 12px; }
+    .intro p { color: var(--muted); margin-bottom: 10px; font-size: 1.05rem; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+    .nav a {
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      transition: transform 0.2s;
+    }
+    .nav a:hover { transform: scale(1.05); }
+    .nav .c1 { background: #a855f7; }
+    .nav .c2 { background: #eab308; }
+    .nav .c3 { background: #3b82f6; }
+    .nav .c4 { background: #14b8a6; }
+
+    .section {
+      border-radius: 22px;
+      padding: 36px 28px;
+      margin-bottom: 40px;
+      border: 1px solid #2a2a3a;
+      background: var(--card);
+    }
+    .section.s1 { border-top: 5px solid #a855f7; }
+    .section.s2 { border-top: 5px solid #eab308; }
+    .section.s3 { border-top: 5px solid #3b82f6; }
+    .section.s4 { border-top: 5px solid #14b8a6; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .s1 .icon { background: rgba(168,85,247,0.2); }
+    .s2 .icon { background: rgba(234,179,8,0.2); }
+    .s3 .icon { background: rgba(59,130,246,0.2); }
+    .s4 .icon { background: rgba(20,184,166,0.2); }
+
+    .section h2 { font-size: 1.55rem; font-weight: 700; }
+    .section .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    .steps { margin: 28px 0 10px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 26px;
+      align-items: flex-start;
+    }
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .s1 .num { background: #a855f7; }
+    .s2 .num { background: #eab308; color: #1a1a22; }
+    .s3 .num { background: #3b82f6; }
+    .s4 .num { background: #14b8a6; }
+
+    .step h3 { font-size: 1.12rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 1.02rem; }
+
+    .tip {
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+    .s1 .tip { background: rgba(168,85,247,0.12); border-left: 4px solid #a855f7; }
+    .s2 .tip { background: rgba(234,179,8,0.12); border-left: 4px solid #eab308; }
+    .s3 .tip { background: rgba(59,130,246,0.12); border-left: 4px solid #3b82f6; }
+    .s4 .tip { background: rgba(20,184,166,0.12); border-left: 4px solid #14b8a6; }
+
+    .final {
+      background: linear-gradient(160deg, #1a1a2e, #16213e);
+      border-radius: 22px;
+      padding: 42px 30px;
+      text-align: center;
+      margin-bottom: 50px;
+      border: 1px solid #2a2a3a;
+    }
+    .final h2 { font-size: 1.6rem; margin-bottom: 14px; }
+    .final p { color: var(--muted); max-width: 480px; margin: 0 auto 12px; font-size: 1.08rem; }
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <h1>Как сделать<br>карту желаний</h1>
+    <p>Очень просто. Выбери любой способ. Я покажу всё по шагам с картинками.</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="intro">
+    <h2>Что это такое?</h2>
+    <p>Карта желаний — это картинки твоих мечт в одном месте.</p>
+    <p>Ты смотришь на них и вспоминаешь, чего хочешь. Так легче идти к своей мечте.</p>
+    <p>Ниже 4 простых способа. Можно выбрать любой.</p>
+  </div>
+
+  <nav class="nav">
+    <a href="#pinterest" class="c1">Pinterest</a>
+    <a href="#notes" class="c2">Заметки</a>
+    <a href="#freeform" class="c3">Freeform</a>
+    <a href="#telegram" class="c4">Telegram</a>
+  </nav>
+
+  <!-- 1. Pinterest -->
+  <section class="section s1" id="pinterest">
+    <div class="section-header">
+      <div class="icon">📌</div>
+      <div>
+        <h2>Pinterest</h2>
+        <div class="subtitle">Своя доска с картинками</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Открой Pinterest</h3>
+          <p>Зайди в приложение или на сайт pinterest.com</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Создай новую доску</h3>
+          <p>Нажми кнопку «+» → выбери «Доска». Напиши название: «Моя карта желаний». Обязательно сделай её закрытой (приватной).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Найди красивые картинки</h3>
+          <p>В поиске пиши то, что хочешь: «красивый дом», «путешествие на море», «здоровое тело», «работа мечты». Сохраняй картинки на свою доску.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Смотри на доску</h3>
+          <p>Каждый день открывай доску и смотри на свои картинки. Это помогает помнить о мечте.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      💡 Можно сделать коллаж из нескольких картинок и поставить его на заставку телефона.
+    </div>
+  </section>
+
+  <!-- 2. Notes -->
+  <section class="section s2" id="notes">
+    <div class="section-header">
+      <div class="icon">📝</div>
+      <div>
+        <h2>Заметки на iPhone</h2>
+        <div class="subtitle">Простая заметка с фото</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Открой приложение «Заметки»</h3>
+          <p>Оно уже есть на каждом iPhone.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Создай новую заметку</h3>
+          <p>Нажми кнопку новой заметки. Напиши сверху: «Моя жизнь мечты».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Добавь фотографии</h3>
+          <p>Нажми на значок камеры → выбери фото из галереи или сделай скриншот картинок. Вставляй их в заметку.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Подпиши каждое фото</h3>
+          <p>Под картинкой напиши простыми словами: «Мой дом», «Я путешествую», «Я здоров и сильный».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div>
+          <h3>Закрепи заметку</h3>
+          <p>Смахни заметку вправо и нажми «Закрепить». Она всегда будет сверху.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      💡 Можно добавить эту заметку на экран «Сегодня», чтобы видеть её каждый день.
+    </div>
+  </section>
+
+  <!-- 3. Freeform -->
+  <section class="section s3" id="freeform">
+    <div class="section-header">
+      <div class="icon">🎨</div>
+      <div>
+        <h2>Freeform</h2>
+        <div class="subtitle">Большая доска, куда можно всё двигать</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Открой приложение Freeform</h3>
+          <p>Оно уже есть на iPhone и iPad (если нет — скачай из App Store).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Создай новую доску</h3>
+          <p>Нажми на кнопку новой доски.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Добавляй картинки и стикеры</h3>
+          <p>Нажми «+». Можно вставлять фото, писать текст, клеить стикеры и даже рисовать пальцем.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Расставляй как хочешь</h3>
+          <p>Передвигай картинки пальцем. Делай группы: дом, путешествия, здоровье, любовь.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      💡 Это как настоящая доска на стене, только в телефоне. Можно двигать всё сколько угодно.
+    </div>
+  </section>
+
+  <!-- 4. Telegram -->
+  <section class="section s4" id="telegram">
+    <div class="section-header">
+      <div class="icon">✈️</div>
+      <div>
+        <h2>Telegram</h2>
+        <div class="subtitle">Свой личный канал только для тебя</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Создай канал</h3>
+          <p>В Telegram нажми на карандашик → «Канал». Назови его «Моя карта желаний».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Сделай канал закрытым</h3>
+          <p>Выбери «Приватный канал». Никого не добавляй — канал только для тебя.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Отправляй картинки</h3>
+          <p>Кидай туда фото мечт, скриншоты, короткие видео. Можно писать подписи.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Закрепи важное</h3>
+          <p>Самые любимые картинки можно закрепить сверху, чтобы они всегда были на виду.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      💡 Работает на любом телефоне. Можно отправлять даже голосовые сообщения со своими желаниями.
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Что дальше?</h2>
+    <p>Выбери один способ и сделай карту прямо сейчас.</p>
+    <p>А потом каждый день просто смотри на неё.</p>
+    <p style="color: #e0e0e8; font-weight: 600; margin-top: 16px;">Маленькие шаги каждый день — и мечта становится ближе.</p>
+  </section>
+
+</div>
+
+<footer>Сделано с любовью · Карта желаний работает, когда работаешь ты</footer>
+
+</body>
+</html>
