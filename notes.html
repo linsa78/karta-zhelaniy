@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заметки — Карта желаний</title>
+  <style>
+    :root { --bg: #0f0f13; --card: #1a1a22; --text: #f0f0f5; --muted: #a0a0b0; --accent: #eab308; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: var(--card); border-bottom: 1px solid #2a2a3a; padding: 16px 20px; position: sticky; top: 0; z-index: 10; }
+    .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    header h1 { font-size: 1.2rem; font-weight: 700; }
+    .container { max-width: 720px; margin: 0 auto; padding: 30px 18px 60px; }
+    .intro { margin-bottom: 36px; }
+    .intro h2 { font-size: 1.6rem; margin-bottom: 10px; color: var(--accent); }
+    .intro p { color: var(--muted); font-size: 1.05rem; }
+    .step { background: var(--card); border-radius: 18px; padding: 24px; margin-bottom: 28px; border: 1px solid #2a2a3a; border-left: 5px solid var(--accent); }
+    .step-num { display: inline-flex; width: 32px; height: 32px; background: var(--accent); color: #1a1a22; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .step p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .photo-box { background: #121218; border: 2px dashed #3a3a4a; border-radius: 14px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #666; font-size: 0.95rem; text-align: center; padding: 20px; }
+    .photo-box strong { color: var(--accent); font-size: 1rem; }
+    .tip { background: rgba(234,179,8,0.12); border-radius: 12px; padding: 16px 18px; margin-top: 20px; font-size: 1rem; border-left: 4px solid var(--accent); }
+  </style>
+</head>
+<body>
+<header><div class="header-inner"><a href="index.html" class="back">← Назад</a><h1>📝 Заметки (iPhone)</h1></div></header>
+<div class="container">
+  <div class="intro"><h2>Как сделать карту желаний в Заметках</h2><p>Самый простой способ на iPhone. Следуй шагам.</p></div>
+  <div class="step"><div class="step-num">1</div><h3>Открой приложение «Заметки»</h3><p>Найди на телефоне иконку с жёлтым блокнотиком.</p><div class="photo-box"><strong>images/notes-01.jpg</strong><span>Скриншот: иконка приложения «Заметки»</span></div></div>
+  <div class="step"><div class="step-num">2</div><h3>Создай новую заметку</h3><p>В правом нижнем углу нажми на квадратик с карандашом.</p><div class="photo-box"><strong>images/notes-02.jpg</strong><span>Скриншот: кнопка новой заметки</span></div></div>
+  <div class="step"><div class="step-num">3</div><h3>Напиши название</h3><p>В самом верху напиши: <strong>Моя жизнь мечты</strong></p><div class="photo-box"><strong>images/notes-03.jpg</strong><span>Скриншот: заметка с заголовком</span></div></div>
+  <div class="step"><div class="step-num">4</div><h3>Добавь фотографии</h3><p>Нажми на значок камеры → «Фотобиблиотека». Вставляй картинки желаний.</p><div class="photo-box"><strong>images/notes-04.jpg</strong><span>Скриншот: значок камеры + меню</span></div></div>
+  <div class="step"><div class="step-num">5</div><h3>Подпиши каждое фото</h3><p>Под картинкой напиши: «Мой дом у моря», «Я путешествую», «Я здоров».</p><div class="photo-box"><strong>images/notes-05.jpg</strong><span>Скриншот: фото + подпись</span></div></div>
+  <div class="step"><div class="step-num">6</div><h3>Закрепи заметку</h3><p>Смахни заметку вправо и нажми «Закрепить».</p><div class="photo-box"><strong>images/notes-06.jpg</strong><span>Скриншот: свайп + кнопка «Закрепить»</span></div></div>
+  <div class="tip">💡 Можно добавить эту заметку в виджеты на экран «Сегодня».</div>
+</div>
+</body>
+</html>
