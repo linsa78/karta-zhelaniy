@@ -1,1 +1,153 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как сделать онлайн карту желаний — 4 простых способа</title>
+  <style>
+    :root { --primary: #7c3aed; --primary-light: #a78bfa; --bg: #faf5ff; --card: #ffffff; --text: #1e1b4b; --muted: #6b7280; --accent: #ec4899; --border: #e9d5ff; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .hero { background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); color: white; padding: 80px 20px 100px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: 16px; }
+    .hero p { font-size: 1.2rem; opacity: 0.95; max-width: 600px; margin: 0 auto 32px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 50px; font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .intro { background: var(--card); border-radius: 24px; padding: 40px; margin: -60px auto 60px; box-shadow: 0 20px 40px rgba(124, 58, 237, 0.12); }
+    .intro h2 { font-size: 1.6rem; margin-bottom: 16px; color: var(--primary); }
+    .tools-nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 40px 0; }
+    .tools-nav a { background: white; border: 2px solid var(--border); color: var(--text); text-decoration: none; padding: 12px 24px; border-radius: 50px; font-weight: 600; transition: all 0.25s; }
+    .tools-nav a:hover { border-color: var(--primary); background: var(--primary); color: white; }
+    .tool-section { background: var(--card); border-radius: 24px; padding: 40px; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .tool-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .tool-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+    .tool-header h2 { font-size: 1.7rem; font-weight: 700; }
+    .steps { counter-reset: step; margin: 28px 0; }
+    .step { position: relative; padding-left: 56px; margin-bottom: 28px; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .step h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); }
+    .tips { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); border-radius: 16px; padding: 24px; margin-top: 24px; }
+    .tips h4 { color: var(--primary); margin-bottom: 12px; }
+    .tips ul { padding-left: 20px; color: var(--muted); }
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .pros { background: #ecfdf5; padding: 16px; border-radius: 12px; }
+    .cons { background: #fef2f2; padding: 16px; border-radius: 12px; }
+    .pros h5 { color: #059669; margin-bottom: 8px; }
+    .cons h5 { color: #dc2626; margin-bottom: 8px; }
+    .final { background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; border-radius: 24px; padding: 48px 40px; text-align: center; margin-bottom: 60px; }
+    footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Онлайн • Бесплатно • Без приложений</span>
+      <h1>Как сделать<br>онлайн карту желаний</h1>
+      <p>4 простых способа создать свою карту желаний прямо сейчас — на телефоне или компьютере. С пошаговыми инструкциями.</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="intro">
+      <h2>Что такое карта желаний?</h2>
+      <p>Карта желаний (вижн-борд) — это визуальный коллаж твоих целей и мечтаний. Когда ты регулярно видишь образы желаемого будущего, мозг легче фокусируется на возможностях и шагах к ним.</p>
+      <p>Онлайн-версия удобнее бумажной: она всегда с тобой в телефоне, её легко менять и дополнять.</p>
+      <p><strong>В этом гайде разберём 4 самых удобных и бесплатных способа.</strong></p>
+    </div>
+    <nav class="tools-nav">
+      <a href="#pinterest">Pinterest</a>
+      <a href="#notes">Заметки iPhone</a>
+      <a href="#freeform">Freeform</a>
+      <a href="#telegram">Telegram</a>
+    </nav>
+
+    <!-- Pinterest -->
+    <section class="tool-section" id="pinterest">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: #fee2e2;">📌</div>
+        <div><h2>Pinterest</h2><div style="color:var(--muted)">Отдельная доска или коллаж</div></div>
+      </div>
+      <p>Самый популярный способ. Создаёшь закрытую доску и собираешь в неё всё, что резонирует с твоими желаниями.</p>
+      <div class="steps">
+        <div class="step"><h3>Создай новую доску</h3><p>Открой Pinterest → «+» → «Доска». Назови «Моя карта желаний 2027». Сделай <strong>приватной</strong>.</p></div>
+        <div class="step"><h3>Собери образы</h3><p>Ищи картинки по ключевым словам: dream house, путешествия, здоровое тело, карьера мечты, любовь. Сохраняй всё, что вызывает «да, это моё».</p></div>
+        <div class="step"><h3>Организуй по разделам</h3><p>Создай секции: Здоровье, Финансы, Отношения, Путешествия, Карьера, Дом.</p></div>
+        <div class="step"><h3>Сделай коллаж</h3><p>В Pinterest можно создать коллаж из нескольких пинов и поставить его на заставку телефона.</p></div>
+      </div>
+      <div class="tips"><h4>💡 Советы</h4><ul><li>Добавляй цитаты и аффирмации.</li><li>Раз в неделю смотри на доску 2–3 минуты.</li><li>Создай доску «Уже сбылось».</li></ul></div>
+      <div class="pros-cons">
+        <div class="pros"><h5>Плюсы</h5><ul><li>Огромная библиотека картинок</li><li>Умные рекомендации</li></ul></div>
+        <div class="cons"><h5>Минусы</h5><ul><li>Легко увлечься</li><li>Свои фото нужно загружать</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="tool-section" id="notes">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: #fef3c7;">📝</div>
+        <div><h2>Заметки (iPhone)</h2><div style="color:var(--muted)">«Моя жизнь мечты»</div></div>
+      </div>
+      <p>Самый личный и быстрый способ. Всё в одном месте — фото, текст, списки.</p>
+      <div class="steps">
+        <div class="step"><h3>Создай новую заметку</h3><p>Открой «Заметки» → новая заметка. Назови <strong>«Моя жизнь мечты»</strong>.</p></div>
+        <div class="step"><h3>Добавь фотографии</h3><p>Нажми на камеру → Фотобиблиотека. Вставляй картинки желаний.</p></div>
+        <div class="step"><h3>Подпиши каждое желание</h3><p>Пиши в настоящем времени: «Я живу в доме у моря», «У меня финансовая свобода».</p></div>
+        <div class="step"><h3>Закрепи заметку</h3><p>Смахни вправо → Закрепить. Она всегда будет сверху.</p></div>
+      </div>
+      <div class="tips"><h4>💡 Советы</h4><ul><li>Используй заголовки и списки.</li><li>Можно рисовать в заметке.</li><li>Синхронизируется через iCloud.</li></ul></div>
+      <div class="pros-cons">
+        <div class="pros"><h5>Плюсы</h5><ul><li>Максимально личное</li><li>Быстро и просто</li></ul></div>
+        <div class="cons"><h5>Минусы</h5><ul><li>Только Apple</li><li>Меньше визуальной свободы</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Freeform -->
+    <section class="tool-section" id="freeform">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: #dbeafe;">🎨</div>
+        <div><h2>Freeform</h2><div style="color:var(--muted)">Виртуальная бесконечная доска</div></div>
+      </div>
+      <p>Настоящая цифровая доска от Apple. Можно свободно передвигать фото, стикеры, текст и рисовать.</p>
+      <div class="steps">
+        <div class="step"><h3>Открой Freeform</h3><p>Приложение уже на iPhone/iPad (iOS 16.2+). Создай новую доску.</p></div>
+        <div class="step"><h3>Добавляй элементы</h3><p>«+» → фото, стикеры, текст, фигуры, рисование.</p></div>
+        <div class="step"><h3>Раскладывай по зонам</h3><p>Здоровье, деньги, отношения, путешествия, карьера. Соединяй стрелками.</p></div>
+        <div class="step"><h3>Сохрани</h3><p>Доска сохраняется автоматически.</p></div>
+      </div>
+      <div class="tips"><h4>💡 Советы</h4><ul><li>Разные цвета стикеров для сфер.</li><li>Отлично на iPad.</li></ul></div>
+      <div class="pros-cons">
+        <div class="pros"><h5>Плюсы</h5><ul><li>Максимальная свобода</li><li>Можно рисовать</li></ul></div>
+        <div class="cons"><h5>Минусы</h5><ul><li>Только Apple</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Telegram -->
+    <section class="tool-section" id="telegram">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: #cffafe;">✈️</div>
+        <div><h2>Telegram</h2><div style="color:var(--muted)">Личный закрытый канал</div></div>
+      </div>
+      <p>Создаёшь канал только для себя и регулярно постишь туда вдохновение, фото, видео и мысли.</p>
+      <div class="steps">
+        <div class="step"><h3>Создай канал</h3><p>«Новое сообщение» → «Канал». Назови «Моя карта желаний». Сделай <strong>приватным</strong>.</p></div>
+        <div class="step"><h3>Описание и аватар</h3><p>Напиши главную аффирмацию. Поставь красивую обложку.</p></div>
+        <div class="step"><h3>Наполняй</h3><p>Фото, скриншоты, видео, голосовые. Закрепляй важное.</p></div>
+        <div class="step"><h3>Хештеги</h3><p>#здоровье #финансы #путешествия #отношения — для удобного поиска.</p></div>
+      </div>
+      <div class="tips"><h4>💡 Советы</h4><ul><li>Тихие уведомления.</li><li>Раз в месяц пересматривай старые посты.</li></ul></div>
+      <div class="pros-cons">
+        <div class="pros"><h5>Плюсы</h5><ul><li>Любой телефон</li><li>Видео и голосовые</li></ul></div>
+        <div class="cons"><h5>Минусы</h5><ul><li>Больше лента, чем доска</li></ul></div>
+      </div>
+    </section>
+
+    <section class="final">
+      <h2>Какой способ выбрать?</h2>
+      <p>Нет идеального варианта — выбирай тот, которым тебе будет приятно пользоваться каждый день. Можно комбинировать.</p>
+      <p style="font-size: 1.15rem; font-weight: 600;">Главное — не просто создать карту, а регулярно на неё смотреть и делать маленькие шаги.</p>
+    </section>
+  </div>
+  <footer>Сделано с ❤️ · Карта желаний работает, когда работаешь ты</footer>
+</body>
+</html>
