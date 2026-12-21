@@ -1,2 +1,22 @@
-# karta-zhelaniy
-Гайд: как сделать онлайн карту желаний в Pinterest, Заметках, Freeform и Telegram
+# Как сделать онлайн карту желаний
+
+Гайд с пошаговыми инструкциями по 4 способам:
+
+1. **Pinterest** — отдельная приватная доска или коллаж
+2. **Заметки (iPhone)** — заметка «Моя жизнь мечты»
+3. **Freeform** — бесконечная виртуальная доска
+4. **Telegram** — личный закрытый канал
+
+## Как посмотреть
+
+Открой [index.html](./index.html) в браузере.
+
+## Включить GitHub Pages
+
+1. Зайди в **Settings** → **Pages**
+2. Source: **Deploy from a branch**
+3. Branch: `main` / `/ (root)`
+4. Нажми **Save**
+
+Сайт будет доступен по адресу:
+**https://linsa78.github.io/karta-zhelaniy/**
