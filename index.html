@@ -8,64 +8,410 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #0c0c10; --card: #16161d; --text: #f2f2f7; --muted: #9a9aab; --accent: #a855f7; }
+    :root {
+      --bg: #0c0c10;
+      --card: #16161d;
+      --text: #f2f2f7;
+      --muted: #9a9aab;
+      --accent: #a855f7;
+      --pinterest: #a855f7;
+      --notes: #eab308;
+      --freeform: #3b82f6;
+      --telegram: #14b8a6;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    .menu-wrap { position: fixed; top: 20px; right: 20px; z-index: 100; }
-    .menu-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid #2a2a35; color: var(--text); font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .menu-btn:hover { background: #22222c; }
-    .menu-dropdown { display: none; position: absolute; top: 52px; right: 0; background: var(--card); border: 1px solid #2a2a35; border-radius: 14px; min-width: 200px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
-    .menu-dropdown.open { display: block; }
-    .menu-dropdown a { display: block; padding: 14px 20px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid #22222c; }
-    .menu-dropdown a:last-child { border-bottom: none; }
-    .menu-dropdown a:hover { background: #22222c; }
-    .menu-dropdown a.home { color: var(--accent); font-weight: 600; }
-    .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; }
-    .hero h1 { font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; background: linear-gradient(135deg, #e0e0ff 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 380px; margin-bottom: 48px; line-height: 1.6; }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 420px; width: 100%; }
-    @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid #2a2a35; border-radius: 16px; padding: 22px 18px; text-decoration: none; color: var(--text); transition: transform 0.2s, border-color 0.2s; text-align: left; }
-    .card:hover { transform: translateY(-3px); }
-    .card.c1:hover { border-color: #a855f7; }
-    .card.c2:hover { border-color: #eab308; }
-    .card.c3:hover { border-color: #3b82f6; }
-    .card.c4:hover { border-color: #14b8a6; }
-    .card .emoji { font-size: 1.5rem; margin-bottom: 8px; }
-    .card h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
-    .card span { font-size: 0.85rem; color: var(--muted); }
-    footer { text-align: center; padding: 24px; color: #555; font-size: 0.85rem; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .hero {
+      text-align: center;
+      padding: 48px 24px 32px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #e0e0ff 0%, #a855f7 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .nav a {
+      background: var(--card);
+      border: 1px solid #2a2a35;
+      border-radius: 12px;
+      padding: 10px 16px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .nav a:hover { transform: translateY(-2px); }
+    .nav a[href="#pinterest"]:hover { border-color: var(--pinterest); }
+    .nav a[href="#notes"]:hover { border-color: var(--notes); }
+    .nav a[href="#freeform"]:hover { border-color: var(--freeform); }
+    .nav a[href="#telegram"]:hover { border-color: var(--telegram); }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 18px 60px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      scroll-margin-top: 20px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .section-header .emoji { font-size: 1.6rem; }
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .section-header.pinterest h2 { color: var(--pinterest); }
+    .section-header.notes h2 { color: var(--notes); }
+    .section-header.freeform h2 { color: var(--freeform); }
+    .section-header.telegram h2 { color: var(--telegram); }
+
+    .section > .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid #2a2a35;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+    .pinterest .step-num { background: var(--pinterest); }
+    .notes .step-num { background: var(--notes); color: #1a1a22; }
+    .freeform .step-num { background: var(--freeform); }
+    .telegram .step-num { background: var(--telegram); }
+
+    .step-body h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .step-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    .step-body strong { color: var(--text); }
+
+    .tip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      border-left: 3px solid;
+    }
+    .pinterest .tip {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: var(--pinterest);
+    }
+    .notes .tip {
+      background: rgba(234, 179, 8, 0.1);
+      border-color: var(--notes);
+    }
+    .freeform .tip {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--freeform);
+    }
+    .telegram .tip {
+      background: rgba(20, 184, 166, 0.1);
+      border-color: var(--telegram);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #555;
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
-  <div class="menu-wrap">
-    <button class="menu-btn" onclick="toggleMenu()">⋮</button>
-    <div class="menu-dropdown" id="menu">
-      <a href="index.html" class="home">Главная</a>
-      <a href="pinterest.html">Pinterest</a>
-      <a href="notes.html">Заметки</a>
-      <a href="freeform.html">Freeform</a>
-      <a href="telegram.html">Telegram</a>
-    </div>
-  </div>
   <section class="hero">
     <h1>Карта желаний</h1>
-    <p>Выбери способ и сделай свою карту мечты за несколько простых шагов</p>
-    <div class="cards">
-      <a href="pinterest.html" class="card c1"><div class="emoji">📌</div><h2>Pinterest</h2><span>Доска с картинками</span></a>
-      <a href="notes.html" class="card c2"><div class="emoji">📝</div><h2>Заметки</h2><span>На iPhone</span></a>
-      <a href="freeform.html" class="card c3"><div class="emoji">🎨</div><h2>Freeform</h2><span>Свободная доска</span></a>
-      <a href="telegram.html" class="card c4"><div class="emoji">✈️</div><h2>Telegram</h2><span>Личный канал</span></a>
-    </div>
+    <p>4 способа сделать онлайн-карту мечты. Выбери удобный и следуй шагам.</p>
+    <nav class="nav">
+      <a href="#pinterest">📌 Pinterest</a>
+      <a href="#notes">📝 Заметки</a>
+      <a href="#freeform">🎨 Freeform</a>
+      <a href="#telegram">✈️ Telegram</a>
+    </nav>
   </section>
+
+  <div class="container">
+
+    <!-- Pinterest -->
+    <section class="section" id="pinterest">
+      <div class="section-header pinterest">
+        <span class="emoji">📌</span>
+        <h2>Pinterest</h2>
+      </div>
+      <p class="desc">Отдельная приватная доска или коллаж. Удобно на телефоне и компьютере.</p>
+      <div class="steps pinterest">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Открой Pinterest</h3>
+            <p>Зайди в приложение или на сайт pinterest.com.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Нажми кнопку «+»</h3>
+            <p>Внизу или сверху найди плюсик и нажми.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Выбери «Доска»</h3>
+            <p>В меню после «+» выбери пункт «Доска».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Назови и сделай приватной</h3>
+            <p>Название: <strong>Моя карта желаний</strong>. Включи «Приватная» / «Закрытая».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Найди картинки и сохраняй</h3>
+            <p>В поиске пиши желания. На понравившейся картинке — «Сохранить» → свою доску.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Смотри на доску</h3>
+            <p>Открывай её каждый день. Можно сделать коллаж и поставить на заставку.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip pinterest">💡 Можно сделать коллаж из нескольких картинок и поставить его на экран телефона.</div>
+    </section>
+
+    <!-- Notes -->
+    <section class="section" id="notes">
+      <div class="section-header notes">
+        <span class="emoji">📝</span>
+        <h2>Заметки (iPhone)</h2>
+      </div>
+      <p class="desc">Самый простой способ на iPhone — одна заметка «Моя жизнь мечты».</p>
+      <div class="steps notes">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Открой «Заметки»</h3>
+            <p>Иконка с жёлтым блокнотиком.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Создай новую заметку</h3>
+            <p>В правом нижнем углу — квадратик с карандашом.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Напиши название</h3>
+            <p>Вверху: <strong>Моя жизнь мечты</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Добавь фотографии</h3>
+            <p>Значок камеры → «Фотобиблиотека». Вставляй картинки желаний.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Подпиши каждое фото</h3>
+            <p>Например: «Мой дом у моря», «Я путешествую», «Я здоров».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Закрепи заметку</h3>
+            <p>Смахни заметку вправо → «Закрепить».</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip notes">💡 Можно вынести заметку в виджеты на экран «Сегодня».</div>
+    </section>
+
+    <!-- Freeform -->
+    <section class="section" id="freeform">
+      <div class="section-header freeform">
+        <span class="emoji">🎨</span>
+        <h2>Freeform</h2>
+      </div>
+      <p class="desc">Бесконечная виртуальная доска — как ватман, только в телефоне или на iPad.</p>
+      <div class="steps freeform">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Открой Freeform</h3>
+            <p>Найди приложение. Если нет — скачай из App Store.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Создай новую доску</h3>
+            <p>Нажми кнопку создания новой доски.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Добавь картинку</h3>
+            <p>«+» → «Фото» или «Фотобиблиотека».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Добавь текст или стикер</h3>
+            <p>Снова «+» → стикер или текст (например «Мой дом»).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Расставляй как хочешь</h3>
+            <p>Двигай элементы пальцем. Группируй: дом, путешествия, здоровье.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Сохрани и возвращайся</h3>
+            <p>Доска сохраняется сама. Просто открывай снова.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip freeform">💡 На iPad особенно удобно — экран большой.</div>
+    </section>
+
+    <!-- Telegram -->
+    <section class="section" id="telegram">
+      <div class="section-header telegram">
+        <span class="emoji">✈️</span>
+        <h2>Telegram</h2>
+      </div>
+      <p class="desc">Личный закрытый канал только для себя. Работает на любом телефоне.</p>
+      <div class="steps telegram">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Открой Telegram</h3>
+            <p>Зайди в приложение.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Создай канал</h3>
+            <p>Карандашик → «Канал».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Назови канал</h3>
+            <p><strong>Моя карта желаний</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Сделай приватным</h3>
+            <p>Выбери «Приватный канал». Никого не добавляй.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Отправляй картинки</h3>
+            <p>Кидай фото мечт, скриншоты, видео.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Закрепи важное</h3>
+            <p>Нажми на сообщение → «Закрепить».</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip telegram">💡 Можно отправлять голосовые. Работает на Android и iPhone.</div>
+    </section>
+
+  </div>
+
   <footer>Смотри на мечты каждый день</footer>
-  <script>
-    function toggleMenu() { document.getElementById('menu').classList.toggle('open'); }
-    document.addEventListener('click', function(e) {
-      if (!document.querySelector('.menu-wrap').contains(e.target)) {
-        document.getElementById('menu').classList.remove('open');
-      }
-    });
-  </script>
 </body>
 </html>
