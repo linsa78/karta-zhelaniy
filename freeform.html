@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freeform — Карта желаний</title>
+  <style>
+    :root { --bg: #0f0f13; --card: #1a1a22; --text: #f0f0f5; --muted: #a0a0b0; --accent: #3b82f6; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: var(--card); border-bottom: 1px solid #2a2a3a; padding: 16px 20px; position: sticky; top: 0; z-index: 10; }
+    .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    header h1 { font-size: 1.2rem; font-weight: 700; }
+    .container { max-width: 720px; margin: 0 auto; padding: 30px 18px 60px; }
+    .intro { margin-bottom: 36px; }
+    .intro h2 { font-size: 1.6rem; margin-bottom: 10px; color: var(--accent); }
+    .intro p { color: var(--muted); font-size: 1.05rem; }
+    .step { background: var(--card); border-radius: 18px; padding: 24px; margin-bottom: 28px; border: 1px solid #2a2a3a; border-left: 5px solid var(--accent); }
+    .step-num { display: inline-flex; width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .step p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .photo-box { background: #121218; border: 2px dashed #3a3a4a; border-radius: 14px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #666; font-size: 0.95rem; text-align: center; padding: 20px; }
+    .photo-box strong { color: var(--accent); font-size: 1rem; }
+    .tip { background: rgba(59,130,246,0.12); border-radius: 12px; padding: 16px 18px; margin-top: 20px; font-size: 1rem; border-left: 4px solid var(--accent); }
+  </style>
+</head>
+<body>
+<header><div class="header-inner"><a href="index.html" class="back">← Назад</a><h1>🎨 Freeform</h1></div></header>
+<div class="container">
+  <div class="intro"><h2>Как сделать карту желаний в Freeform</h2><p>Это как настоящая доска на стене, только в телефоне.</p></div>
+  <div class="step"><div class="step-num">1</div><h3>Открой приложение Freeform</h3><p>Найди иконку Freeform. Если нет — скачай из App Store.</p><div class="photo-box"><strong>images/freeform-01.jpg</strong><span>Скриншот: иконка Freeform</span></div></div>
+  <div class="step"><div class="step-num">2</div><h3>Создай новую доску</h3><p>Нажми на кнопку новой доски.</p><div class="photo-box"><strong>images/freeform-02.jpg</strong><span>Скриншот: кнопка создания доски</span></div></div>
+  <div class="step"><div class="step-num">3</div><h3>Добавь первую картинку</h3><p>Нажми «+» → «Фото» или «Фотобиблиотека».</p><div class="photo-box"><strong>images/freeform-03.jpg</strong><span>Скриншот: кнопка «+» и меню</span></div></div>
+  <div class="step"><div class="step-num">4</div><h3>Добавь текст или стикер</h3><p>Снова «+» → стикер или текст (например «Мой дом»).</p><div class="photo-box"><strong>images/freeform-04.jpg</strong><span>Скриншот: добавление стикера</span></div></div>
+  <div class="step"><div class="step-num">5</div><h3>Расставляй как хочешь</h3><p>Двигай картинки пальцем. Делай группы: дом, путешествия, здоровье.</p><div class="photo-box"><strong>images/freeform-05.jpg</strong><span>Скриншот: доска с картинками</span></div></div>
+  <div class="step"><div class="step-num">6</div><h3>Сохрани и возвращайся</h3><p>Доска сохраняется сама. Просто закрой и открывай снова.</p><div class="photo-box"><strong>images/freeform-06.jpg</strong><span>Скриншот: готовая доска</span></div></div>
+  <div class="tip">💡 Лучше всего на iPad — экран большой.</div>
+</div>
+</body>
+</html>
